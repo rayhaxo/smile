@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>✨ For Saadia 🦋💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Hind+Siliguri:wght@400;600&family=Quicksand:wght@300;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: #070312;
+            color: #fff;
+            font-family: 'Quicksand', 'Hind Siliguri', sans-serif;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        canvas#bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* ───── Top Controls ───── */
+        .top-bar {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 50;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f5d0fe;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+        .icon-btn:hover {
+            transform: scale(1.1);
+            background: rgba(244, 114, 182, 0.25);
+            box-shadow: 0 0 20px rgba(244, 114, 182, 0.4);
+        }
+
+        /* ───── Stage Container ───── */
+        .stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            pointer-events: none;
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            pointer-events: none;
+        }
+
+        .scene.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* ───── Typography (No Boxes!) ───── */
+        .script-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            background: linear-gradient(90deg, #ff7eb3, #ffd1dc, #c084fc, #7dd3fc, #ff7eb3);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 126, 179, 0.35));
+            line-height: 1.2;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .soft-text {
+            font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+            color: #e9d5ff;
+            max-width: 620px;
+            line-height: 1.8;
+            margin-top: 16px;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+        }
+
+        .bangla-verse {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+            color: #fbcfe8;
+            line-height: 2;
+            max-width: 640px;
+            text-shadow: 0 0 20px rgba(244, 114, 182, 0.45);
+        }
+
+        .glow-btn {
+            margin-top: 30px;
+            padding: 14px 36px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 154, 198, 0.7);
+            background: rgba(255, 107, 157, 0.14);
+            color: #ffe4f2;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 24px rgba(255, 107, 157, 0.25);
+        }
+        .glow-btn:hover {
+            background: rgba(255, 107, 157, 0.45);
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 0 36px rgba(255, 107, 157, 0.6);
+        }
+
+        /* ───── Scene 1: New Moon & Butterflies ───── */
+        .moon-wrap {
+            position: relative;
+            font-size: 5.2rem;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 0 35px rgba(192, 132, 252, 0.65));
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .moon-orbit {
+            position: absolute;
+            top: -10px;
+            right: -28px;
+            font-size: 2.2rem;
+            animation: flutter 2.8s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes flutter {
+            0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+            50% { transform: translate(8px, -12px) rotate(12deg); }
+        }
+
+        /* ───── Scene 2: Floating Wish Bubbles (No Boxes!) ───── */
+        .bubble-area {
+            position: relative;
+            width: min(94vw, 760px);
+            height: 290px;
+            margin-top: 16px;
+        }
+
+        .wish-bubble {
+            position: absolute;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.42), rgba(244,114,182,0.16) 60%, rgba(192,132,252,0.24));
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 22px rgba(244, 114, 182, 0.32), inset 0 0 14px rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.4s ease;
+            animation: bob var(--bob-dur, 3.5s) ease-in-out infinite;
+        }
+        .wish-bubble:hover {
+            transform: scale(1.18);
+        }
+        .wish-bubble.popped {
+            transform: scale(1.7);
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes bob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+
+        .revealed-line {
+            min-height: 58px;
+            margin-top: 10px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+            color: #fbcfe8;
+            text-shadow: 0 0 18px rgba(255, 126, 179, 0.65);
+            transition: opacity 0.4s ease;
+            max-width: 640px;
+        }
+
+        /* ───── Scene 3: Particle Heart & Orbiting Emojis ───── */
+        .tree-caption {
+            margin-top: 245px;
+            pointer-events: auto;
+        }
+
+        /* ───── Scene 4: Smile Finale ───── */
+        .choice-row {
+            display: flex;
+            gap: 24px;
+            margin-top: 34px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 70px;
+            width: 100%;
+        }
+
+        .yes-btn {
+            padding: 15px 40px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #ff5e99, #a855f7);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 94, 153, 0.6);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 45px rgba(255, 94, 153, 0.9);
+        }
+
+        .no-btn {
+            padding: 13px 30px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.06);
+            color: #d8b4fe;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        /* ───── Floating Emoji Popups on Tap ───── */
+        .tap-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 30;
+            font-size: 1.8rem;
+            animation: floatEmojiUp 1.8s ease-out forwards;
+        }
+        @keyframes floatEmojiUp {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -150px) scale(1.35) rotate(18deg); }
+        }
+
+        /* ───── Floating Progress Dots ───── */
+        .progress-dots {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 40;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.35s ease;
+        }
+        .dot.active {
+            width: 24px;
+            border-radius: 999px;
+            background: #ff7eb3;
+            box-shadow: 0 0 12px #ff7eb3;
+        }
+
+        .hint-tap {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            color: rgba(233, 213, 255, 0.7);
+            letter-spacing: 0.4px;
+        }
+
+        /* ───── Mobile Responsive Adjustments ───── */
+        @media (max-width: 600px) {
+            .top-bar {
+                top: 14px;
+                right: 14px;
+            }
+            .icon-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1.15rem;
+            }
+            .scene {
+                padding: 18px 16px 56px;
+            }
+            .moon-wrap {
+                font-size: 4rem;
+                margin-bottom: 12px;
+            }
+            .moon-orbit {
+                font-size: 1.7rem;
+                right: -20px;
+            }
+            .bubble-area {
+                height: 245px;
+                margin-top: 10px;
+            }
+            .wish-bubble {
+                width: 58px;
+                height: 58px;
+                font-size: 1.55rem;
+            }
+            .revealed-line {
+                min-height: 52px;
+                font-size: 1.05rem;
+                padding: 0 8px;
+            }
+            .tree-caption {
+                margin-top: 215px;
+            }
+            .glow-btn {
+                margin-top: 22px;
+                padding: 13px 28px;
+                font-size: 1rem;
+            }
+            .choice-row {
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-top: 26px;
+            }
+            .yes-btn {
+                padding: 13px 30px;
+                font-size: 1.05rem;
+            }
+            .no-btn {
+                padding: 11px 24px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="top-bar">
+        <button class="icon-btn" id="musicBtn" title="Toggle Soft Melody">🎵</button>
+    </div>
+
+    <div class="stage">
+        <!-- SCENE 1: Intro -->
+        <div class="scene active" id="scene0">
+            <div class="moon-wrap">🌑<span class="moon-orbit">🦋</span></div>
+            <h1 class="script-title">Hey Saadia... ✨</h1>
+            <p class="soft-text">
+                আকাশের তারাদের সাথে আজ একটা ছোট্ট গল্প আছে 🕊️<br>
+                যেকোনো জায়গায় ট্যাপ করো, দেখবে আকাশটা তোমার জন্য আলো হয়ে যাবে।
+            </p>
+            <button class="glow-btn" onclick="goToScene(1)">Let's Begin 💖</button>
+        </div>
+
+        <!-- SCENE 2: Pop the Floating Bubbles -->
+        <div class="scene" id="scene1">
+            <h1 class="script-title" style="font-size: clamp(2.1rem, 5.5vw, 3.6rem);">Pop Your Favorite Things 🫧</h1>
+            <p class="hint-tap">প্রতিটা বাবলে ট্যাপ করো...</p>
+            <div class="bubble-area" id="bubbleArea"></div>
+            <div class="revealed-line" id="revealedLine">✨</div>
+            <button class="glow-btn" id="toTreeBtn" style="opacity: 0.5;" onclick="goToScene(2)">See Something Magical 🌸</button>
+        </div>
+
+        <!-- SCENE 3: Blooming Particle Heart -->
+        <div class="scene" id="scene2">
+            <div class="tree-caption">
+                <p class="bangla-verse">
+                    তুমি মন খারাপ করলে আমার আকাশটাও মেঘলা লাগে 🌑<br>
+                    তুমি হাসলেই সব রঙ ফিরে আসে। 🌷🦋💖
+                </p>
+                <button class="glow-btn" onclick="goToScene(3)">One Last Question 🫶</button>
+            </div>
+        </div>
+
+        <!-- SCENE 4: Will You Smile? -->
+        <div class="scene" id="scene3">
+            <h1 class="script-title" id="finalTitle">Will You Smile For Me? 🥺💝</h1>
+            <p class="soft-text" id="finalSub">
+                আর 🙁 বা 💢 মুখ করে থেকো না প্লিজ...<br>
+                তোমার একটা ছোট্ট হাসির জন্য পুরো আকাশটা সাজিয়ে রেখেছি ✨
+            </p>
+            <div class="choice-row" id="choiceRow">
+                <button class="yes-btn" id="yesBtn">Yes, Smiling! 🫶💖</button>
+                <button class="no-btn" id="noBtn">Still 🙁💢</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <script>
+        // Saadia's favorite emojis
+        const SAADIA_EMOJIS = ['🕊️', '🐬', '🐥', '🦋', '🦚', '🪽', '🌑', '🌸', '💐', '🌹', '🌷', '💝', '💖', '✨', '🫶', '💅'];
+
+        // ═══════════════════════════════════════════════
+        //  CANVAS: Stars, Shooting Stars, Particle Heart, Floating Emojis, Fireworks
+        // ═══════════════════════════════════════════════
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Background stars
+        const stars = Array.from({ length: 160 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 1.8 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.03
+        }));
+
+        // Ambient floating favorite emojis
+        const ambientEmojis = Array.from({ length: 16 }, () => ({
+            emoji: SAADIA_EMOJIS[Math.floor(Math.random() * SAADIA_EMOJIS.length)],
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: -0.25 - Math.random() * 0.45,
+            size: 16 + Math.random() * 14,
+            alpha: 0.22 + Math.random() * 0.35,
+            sway: Math.random() * Math.PI * 2
+        }));
+
+        // Interactive burst particles
+        const particles = [];
+        function spawnBurst(x, y, count = 24, colors = ['#ff7eb3', '#c084fc', '#7dd3fc', '#fde68a']) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const speed = 1.5 + Math.random() * 4.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.012 + Math.random() * 0.015,
+                    size: 2 + Math.random() * 3.5,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        // Floating emoji popup on tap
+        function spawnTapEmoji(x, y, forcedEmoji) {
+            const el = document.createElement('div');
+            el.className = 'tap-emoji';
+            el.textContent = forcedEmoji || SAADIA_EMOJIS[Math.floor(Math.random() * SAADIA_EMOJIS.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1800);
+        }
+
+        // Shooting stars
+        const shootingStars = [];
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * W * 0.8,
+                y: Math.random() * H * 0.35,
+                len: 80 + Math.random() * 90,
+                speed: 10 + Math.random() * 6,
+                life: 1
+            });
+        }
+        setInterval(() => {
+            if (Math.random() < 0.65) spawnShootingStar();
+        }, 2800);
+
+        // Particle Heart Formation (for Scene 2)
+        let heartMode = false;
+        let celebrateMode = false;
+        const heartParticles = [];
+        const HEART_COUNT = 220;
+        for (let i = 0; i < HEART_COUNT; i++) {
+            const t = (Math.PI * 2 * i) / HEART_COUNT;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            heartParticles.push({
+                hx, hy,
+                x: Math.random() * W,
+                y: Math.random() * H,
+                size: 2 + Math.random() * 2.5,
+                color: i % 2 === 0 ? '#ff7eb3' : '#e879f9',
+                offset: Math.random() * Math.PI * 2
+            });
+        }
+
+        const orbitEmojis = ['🦋', '🪽', '🌸', '💖', '🌷', '🕊️'];
+
+        let tick = 0;
+        function animate() {
+            tick += 0.02;
+            ctx.fillStyle = 'rgba(7, 3, 18, 0.25)';
+            ctx.fillRect(0, 0, W, H);
+
+            // Stars
+            for (const s of stars) {
+                s.phase += s.speed;
+                const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+                ctx.beginPath();
+                ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.fill();
+            }
+
+            // Ambient drifting favorite emojis
+            for (const ae of ambientEmojis) {
+                ae.sway += 0.02;
+                ae.x += ae.vx + Math.sin(ae.sway) * 0.25;
+                ae.y += ae.vy;
+                if (ae.y < -40) {
+                    ae.y = H + 40;
+                    ae.x = Math.random() * W;
+                }
+                if (ae.x < -40) ae.x = W + 40;
+                if (ae.x > W + 40) ae.x = -40;
+
+                ctx.save();
+                ctx.globalAlpha = ae.alpha;
+                ctx.font = `${ae.size}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ae.emoji, ae.x, ae.y);
+                ctx.restore();
+            }
+
+            // Shooting stars
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x += st.speed;
+                st.y += st.speed * 0.45;
+                st.life -= 0.025;
+                if (st.life <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+                const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+                ctx.stroke();
+            }
+
+            // Particle Heart + Orbiting Emojis (Scene 2)
+            if (heartMode) {
+                const scale = Math.min(W, H) * 0.011;
+                const cx = W / 2;
+                const cy = H / 2 - 75;
+                const pulse = 1 + 0.06 * Math.sin(tick * 2.2);
+                for (const hp of heartParticles) {
+                    const tx = cx + hp.hx * scale * pulse + Math.sin(tick + hp.offset) * 3;
+                    const ty = cy + hp.hy * scale * pulse + Math.cos(tick + hp.offset) * 3;
+                    hp.x += (tx - hp.x) * 0.07;
+                    hp.y += (ty - hp.y) * 0.07;
+
+                    ctx.beginPath();
+                    ctx.arc(hp.x, hp.y, hp.size, 0, Math.PI * 2);
+                    ctx.fillStyle = hp.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = hp.color;
+                    ctx.fill();
+                }
+                ctx.shadowBlur = 0;
+
+                // Orbiting favorite emojis around the heart
+                const orbitR = Math.min(W, H) * 0.25;
+                orbitEmojis.forEach((em, idx) => {
+                    const angle = tick * 0.6 + (Math.PI * 2 * idx) / orbitEmojis.length;
+                    const ex = cx + Math.cos(angle) * orbitR;
+                    const ey = cy + Math.sin(angle) * orbitR * 0.72;
+                    ctx.font = '24px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(em, ex, ey);
+                });
+            }
+
+            // Burst particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.life -= p.decay;
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = p.life;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Continuous gentle fireworks + emojis in celebrateMode
+            if (celebrateMode && Math.random() < 0.08) {
+                const rx = Math.random() * W * 0.8 + W * 0.1;
+                const ry = Math.random() * H * 0.55 + H * 0.1;
+                spawnBurst(rx, ry, 28);
+                spawnTapEmoji(rx, ry);
+            }
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Tap anywhere on screen for sparkle burst + favorite emoji
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target.tagName === 'BUTTON') return;
+            spawnBurst(e.clientX, e.clientY, 18);
+            spawnTapEmoji(e.clientX, e.clientY);
+        });
+
+        // ═══════════════════════════════════════════════
+        //  SCENES NAVIGATION
+        // ═══════════════════════════════════════════════
+        let currentScene = 0;
+        const dots = document.querySelectorAll('.dot');
+
+        function goToScene(idx) {
+            document.getElementById(`scene${currentScene}`).classList.remove('active');
+            dots[currentScene].classList.remove('active');
+            currentScene = idx;
+            document.getElementById(`scene${currentScene}`).classList.add('active');
+            dots[currentScene].classList.add('active');
+
+            heartMode = (idx === 2);
+            if (idx === 1) initBubbles();
+            spawnBurst(W / 2, H / 2, 26);
+        }
+
+        // ═══════════════════════════════════════════════
+        //  SCENE 2: FLOATING WISH BUBBLES (SAADIA'S EMOJIS)
+        // ═══════════════════════════════════════════════
+        const wishes = [
+            { emoji: '🦋', text: 'তোমার প্রজাপতির মতো মনটা যেন সবসময় ডানা মেলে উড়ে বেড়ায় 🪽' },
+            { emoji: '🦚', text: 'ময়ূরের মতোই অনন্য, রঙিন আর ভীষণ সুন্দর তুমি ✨' },
+            { emoji: '🐬', text: 'ডলফিনের মতো চঞ্চল আর হাসিখুশি থাকো সবসময় 🩵' },
+            { emoji: '🐥', text: 'রাগ করে 🙁 আর 💢 মুখ করে থেকো না, যদিও কিউট লাগে!' },
+            { emoji: '💐', text: 'তোমার জন্য একগুচ্ছ ভালোবাসা — 🌹🌷🌸' },
+            { emoji: '🕊️', text: 'তোমার মনে যেন সবসময় শান্তি থাকে, কোনো কষ্ট না ছুঁতে পারে।' },
+            { emoji: '💅', text: 'নিজের খেয়াল রেখো আর সবসময় এভাবেই ঝলমলে থেকো ✨' },
+            { emoji: '💝', text: 'তুমি আমার কাছে সবচেয়ে স্পেশাল — সবসময় 💖🫶' }
+        ];
+
+        let bubblesPopped = 0;
+        let bubblesInitialized = false;
+
+        function initBubbles() {
+            if (bubblesInitialized) return;
+            bubblesInitialized = true;
+            const area = document.getElementById('bubbleArea');
+            const isMobile = W < 600;
+            const positions = isMobile
+                ? [
+                    { left: '4%',  top: '6%'  },
+                    { left: '29%', top: '14%' },
+                    { left: '54%', top: '6%'  },
+                    { left: '77%', top: '16%' },
+                    { left: '6%',  top: '56%' },
+                    { left: '30%', top: '64%' },
+                    { left: '55%', top: '54%' },
+                    { left: '78%', top: '62%' }
+                ]
+                : [
+                    { left: '4%',  top: '14%' },
+                    { left: '20%', top: '56%' },
+                    { left: '34%', top: '10%' },
+                    { left: '48%', top: '58%' },
+                    { left: '62%', top: '14%' },
+                    { left: '76%', top: '55%' },
+                    { left: '86%', top: '12%' },
+                    { left: '12%', top: '34%' }
+                ];
+
+            wishes.forEach((w, i) => {
+                const b = document.createElement('div');
+                b.className = 'wish-bubble';
+                b.textContent = w.emoji;
+                b.style.left = positions[i].left;
+                b.style.top = positions[i].top;
+                b.style.setProperty('--bob-dur', (2.8 + (i % 4) * 0.45) + 's');
+                b.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (b.classList.contains('popped')) return;
+                    b.classList.add('popped');
+                    const rect = b.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    spawnBurst(cx, cy, 26);
+                    spawnTapEmoji(cx, cy, w.emoji);
+                    document.getElementById('revealedLine').textContent = w.text;
+                    bubblesPopped++;
+                    if (bubblesPopped >= 3) {
+                        document.getElementById('toTreeBtn').style.opacity = '1';
+                    }
+                });
+                area.appendChild(b);
+            });
+        }
+
+        // ═══════════════════════════════════════════════
+        //  SCENE 4: PLAYFUL "NO" BUTTON & CELEBRATION
+        // ═══════════════════════════════════════════════
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        function dodgeNo() {
+            const maxX = Math.min(120, W * 0.28);
+            const maxY = Math.min(80, H * 0.14);
+            const x = (Math.random() - 0.5) * 2 * maxX;
+            const y = (Math.random() - 0.5) * 2 * maxY;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+        noBtn.addEventListener('mouseenter', dodgeNo);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodgeNo();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            celebrateMode = true;
+            document.getElementById('finalTitle').textContent = 'Yay!! Love You Saadia! 🫶💖';
+            document.getElementById('finalSub').innerHTML =
+                'তুমি হাসলে পৃথিবীটা অনেক সুন্দর হয়ে যায় 🌸🦋<br>সবসময় এভাবেই হাসিখুশি থেকো! 🌹🌷🕊️';
+            document.getElementById('choiceRow').style.display = 'none';
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const rx = Math.random() * W * 0.7 + W * 0.15;
+                    const ry = Math.random() * H * 0.5 + H * 0.15;
+                    spawnBurst(rx, ry, 40);
+                    spawnTapEmoji(rx, ry);
+                }, i * 220);
+            }
+        });
+
+        // ═══════════════════════════════════════════════
+        //  WEB AUDIO API: GENTLE MUSIC BOX MELODY
+        // ═══════════════════════════════════════════════
+        let audioCtx = null;
+        let musicPlaying = false;
+        let musicTimer = null;
+        const musicBtn = document.getElementById('musicBtn');
+
+        const melody = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33];
+        let noteIdx = 0;
+
+        function playSoftNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.5);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                musicBtn.textContent = '🎶';
+                musicBtn.style.background = 'rgba(244, 114, 182, 0.35)';
+                musicTimer = setInterval(() => {
+                    playSoftNote(melody[noteIdx % melody.length]);
+                    noteIdx++;
+                }, 650);
+            } else {
+                musicBtn.textContent = '🎵';
+                musicBtn.style.background = 'rgba(255, 255, 255, 0.08)';
+                clearInterval(musicTimer);
+            }
+        });
+    </script>
+</body>
+</html>
